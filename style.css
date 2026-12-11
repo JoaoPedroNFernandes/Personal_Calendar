@@ -1,0 +1,424 @@
+/* ===== Cores (as mesmas do design do Figma) ===== */
+:root {
+  --fundo: #0B1220;
+  --cartao: #131C2E;
+  --borda: #243049;
+  --trilho: #2B3A57;
+  --dia: #3A4A66;
+  --realce: #1B2A4A;
+  --texto: #E6EDF7;
+  --texto-suave: #8B9BB4;
+  --verde: #22C55E;
+  --verde-escuro: #052E16;
+  --azul: #38BDF8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 48px 48px;
+}
+
+#app {
+  max-width: 1184px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+input {
+  height: 44px;
+  padding: 0 14px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  color: var(--texto);
+  font: inherit;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: var(--texto-suave);
+}
+
+input:focus {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+#botao-comecar,
+#botao-adicionar {
+  height: 44px;
+  padding: 0 20px;
+  background: var(--verde);
+  color: var(--verde-escuro);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#botao-comecar:hover,
+#botao-adicionar:hover {
+  filter: brightness(1.1);
+}
+
+/* ===== Cartão de progresso ===== */
+#progresso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  background: var(--cartao);
+  border-radius: 20px;
+}
+
+#progresso-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 560px;
+  max-width: 100%;
+}
+
+#contador {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#legenda-contador {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+#barra {
+  height: 16px;
+  background: var(--trilho);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#barra-preenchida {
+  width: 0;
+  min-width: 14px;
+  height: 100%;
+  background: var(--verde);
+}
+
+#objetivo-exibido {
+  max-width: 420px;
+  text-align: right;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ===== Formulário de início ===== */
+#formulario-inicio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 460px;
+  max-width: 100%;
+}
+
+#formulario-inicio h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#linha-dias {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+#linha-dias .campo {
+  width: 140px;
+}
+
+#botao-comecar {
+  flex: 1;
+}
+
+/* ===== Linha principal: calendário + painel ===== */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+#calendario {
+  flex: 0 1 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: var(--cartao);
+  border-radius: 20px;
+}
+
+#aviso-bloqueio {
+  padding: 12px 16px;
+  background: var(--realce);
+  color: var(--azul);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#calendario:not(.bloqueado) #aviso-bloqueio {
+  display: none;
+}
+
+.bloqueado #grade-dias {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#navegacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#navegacao h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+#navegacao button {
+  width: 40px;
+  height: 40px;
+  background: var(--realce);
+  color: var(--texto);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#navegacao button:hover {
+  background: var(--trilho);
+}
+
+/* ===== Dias ===== */
+#dias-semana,
+#grade-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+#dias-semana span {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.dia {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 10px;
+  background: var(--dia);
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dia:hover {
+  filter: brightness(1.12);
+}
+
+.dia.vazio {
+  background: transparent;
+  cursor: default;
+  filter: none;
+}
+
+.dia.feito {
+  background: var(--verde);
+  color: var(--verde-escuro);
+}
+
+/*tudo dentro desse ::after é para o elemento adicionado, no caso esse "✓"*/
+.dia.feito::after {
+  content: "✓";
+  position: absolute;
+  right: 10px;
+  bottom: 8px;  
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dia.hoje {
+  box-shadow: inset 0 0 0 3px var(--azul);
+}
+
+.dia.selecionado {
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+/* ===== Legenda ===== */
+#legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.item-legenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amostra {
+  width: 16px;
+  height: 16px;
+  background: var(--dia);
+  border-radius: 4px;
+}
+
+.amostra.feito {
+  background: var(--verde);
+}
+
+.amostra.hoje {
+  box-shadow: inset 0 0 0 2px var(--azul);
+}
+
+/* ===== Painel do dia ===== */
+#painel-dia {
+  flex: 0 0 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--cartao);
+  border-radius: 20px;
+}
+
+#rotulo-dia {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+#data-selecionada {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+#status-dia {
+  align-self: flex-start;
+  padding: 6px 12px;
+  background: rgba(34, 197, 94, 0.18);
+  color: var(--verde);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#status-dia.pendente {
+  background: var(--realce);
+  color: var(--texto-suave);
+}
+
+#painel-dia hr {
+  height: 1px;
+  background: var(--borda);
+  border: 0;
+}
+
+#painel-dia h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#lista-objetivos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-objetivos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+#lista-objetivos li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--texto-suave);
+  border-radius: 50%;
+}
+
+#linha-adicionar {
+  display: flex;
+  gap: 8px;
+}
+
+#input-novo-objetivo {
+  flex: 1;
+  min-width: 0;
+}
+
+#dica {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
