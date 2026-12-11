@@ -1,49 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calendário de Estudos</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário de Estudos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
     <header>
       <h1>Calendário de Estudos</h1>
 
       <section id="progresso">
-        <div id="contador">
-          <span id="dias-marcados">0</span>/<span id="dias-meta">0</span>
-        </div>
-
-        <div id="barra">
-          <div id="barra-preenchida"></div>
+        <div id="progresso-esquerda">
+          <div id="contador">
+            <span id="numeros"><span id="dias-marcados">0</span>/<span id="dias-meta">0</span></span>
+            <span id="legenda-contador">dias cumpridos</span>
+          </div>
+          <div id="barra">
+            <div id="barra-preenchida"></div>
+          </div>
         </div>
 
         <p id="objetivo-exibido" hidden></p>
-      </section>
 
-      <section id="formulario-inicio">
-        <h2>Defina seu desafio</h2>
+        <div id="formulario-inicio">
+          <h2>Defina seu desafio</h2>
 
-        <label for="input-objetivo">Objetivo:</label>
-        <input
-          type="text"
-          id="input-objetivo"
-          placeholder="Escreva seu objetivo"
-        />
+          <div class="campo">
+            <label for="input-objetivo">Objetivo</label>
+            <input type="text" id="input-objetivo" placeholder="Escreva seu objetivo">
+          </div>
 
-        <label for="input-dias">Dias:</label>
-        <input type="number" id="input-dias" min="1" placeholder="Ex.: 120" />
-
-        <button id="botao-comecar">Começar desafio</button>
+          <div id="linha-dias">
+            <div class="campo">
+              <label for="input-dias">Dias</label>
+              <input type="number" id="input-dias" min="1" placeholder="Ex.: 120">
+            </div>
+            <button id="botao-comecar">Começar desafio</button>
+          </div>
+        </div>
       </section>
     </header>
 
     <main>
-      <section id="calendario">
+      <section id="calendario" class="bloqueado">
+        <p id="aviso-bloqueio">Defina o desafio acima para liberar a marcação dos dias.</p>
+
         <div id="navegacao">
           <button id="mes-anterior">&lt;</button>
-          <h2 id="titulo-mes">Mês Ano</h2>
+          <h2 id="titulo-mes">Dezembro 2026</h2>
           <button id="proximo-mes">&gt;</button>
         </div>
 
@@ -57,21 +64,53 @@
           <span>Sáb</span>
         </div>
 
-        <div id="grade-dias"></div>
+        <div id="grade-dias">
+          <!-- TEMPORÁRIO: exemplos só para ver o CSS. Na etapa 4 o JS cria os dias e a gente apaga isto. -->
+          <div class="dia vazio"></div>
+          <div class="dia vazio"></div>
+          <div class="dia feito">1</div>
+          <div class="dia feito">2</div>
+          <div class="dia feito">3</div>
+          <div class="dia feito">4</div>
+          <div class="dia">5</div>
+          <div class="dia feito">6</div>
+          <div class="dia feito">7</div>
+          <div class="dia feito">8</div>
+          <div class="dia feito">9</div>
+          <div class="dia feito selecionado">10</div>
+          <div class="dia hoje">11</div>
+          <div class="dia">12</div>
+        </div>
+
+        <div id="legenda">
+          <span class="item-legenda"><span class="amostra feito"></span>Cumprido</span>
+          <span class="item-legenda"><span class="amostra"></span>Não cumprido / ainda não chegou</span>
+          <span class="item-legenda"><span class="amostra hoje"></span>Hoje</span>
+        </div>
       </section>
 
       <aside id="painel-dia" hidden>
-        <h3 id="data-selecionada"></h3>
-        <ul id="lista-objetivos"></ul>
-        <input
-          type="text"
-          id="input-novo-objetivo"
-          placeholder="Novo objetivo do dia"
-        />
-        <button id="botao-adicionar">Adicionar</button>
+        <p id="rotulo-dia">Dia selecionado</p>
+        <!-- TEMPORÁRIO: data, status e lista de exemplo. O JS preenche isto na etapa 8. -->
+        <h3 id="data-selecionada">10/12/2026</h3>
+        <p id="status-dia">Dia cumprido</p>
+        <hr>
+        <h4>Objetivos do dia</h4>
+        <ul id="lista-objetivos">
+          <li>Estudar 5 horas</li>
+          <li>Praticar JS e TS</li>
+          <li>Fazer 1 exercício</li>
+        </ul>
+        <div id="linha-adicionar">
+          <input type="text" id="input-novo-objetivo" placeholder="Novo objetivo do dia">
+          <button id="botao-adicionar">Adicionar</button>
+        </div>
+        <p id="dica">Dica: dê 2 cliques no quadradinho do dia para marcar ou desmarcar.</p>
       </aside>
     </main>
 
-    <script src="script.js"></script>
-  </body>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
