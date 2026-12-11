@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário de Estudos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Calendário de Estudos</h1>
+
+      <section id="progresso">
+        <div id="contador">
+          <span id="dias-marcados">0</span>/<span id="dias-meta">0</span>
+        </div>
+
+        <div id="barra">
+          <div id="barra-preenchida"></div>
+        </div>
+
+        <p id="objetivo-exibido" hidden></p>
+      </section>
+
+      <section id="formulario-inicio">
+        <h2>Defina seu desafio</h2>
+
+        <label for="input-objetivo">Objetivo:</label>
+        <input
+          type="text"
+          id="input-objetivo"
+          placeholder="Escreva seu objetivo"
+        />
+
+        <label for="input-dias">Dias:</label>
+        <input type="number" id="input-dias" min="1" placeholder="Ex.: 120" />
+
+        <button id="botao-comecar">Começar desafio</button>
+      </section>
+    </header>
+
+    <main>
+      <section id="calendario">
+        <div id="navegacao">
+          <button id="mes-anterior">&lt;</button>
+          <h2 id="titulo-mes">Mês Ano</h2>
+          <button id="proximo-mes">&gt;</button>
+        </div>
+
+        <div id="dias-semana">
+          <span>Dom</span>
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          <span>Sáb</span>
+        </div>
+
+        <div id="grade-dias"></div>
+      </section>
+
+      <aside id="painel-dia" hidden>
+        <h3 id="data-selecionada"></h3>
+        <ul id="lista-objetivos"></ul>
+        <input
+          type="text"
+          id="input-novo-objetivo"
+          placeholder="Novo objetivo do dia"
+        />
+        <button id="botao-adicionar">Adicionar</button>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
