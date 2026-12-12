@@ -1,16 +1,16 @@
 /* ===== Cores (as mesmas do design do Figma) ===== */
 :root {
-  --fundo: #0B1220;
-  --cartao: #131C2E;
+  --fundo: #0b1220;
+  --cartao: #131c2e;
   --borda: #243049;
-  --trilho: #2B3A57;
-  --dia: #3A4A66;
-  --realce: #1B2A4A;
-  --texto: #E6EDF7;
-  --texto-suave: #8B9BB4;
-  --verde: #22C55E;
-  --verde-escuro: #052E16;
-  --azul: #38BDF8;
+  --trilho: #2b3a57;
+  --dia: #3a4a66;
+  --realce: #1b2a4a;
+  --texto: #e6edf7;
+  --texto-suave: #8b9bb4;
+  --verde: #22c55e;
+  --verde-escuro: #052e16;
+  --azul: #38bdf8;
 }
 
 * {
@@ -25,7 +25,13 @@
 body {
   background: var(--fundo);
   color: var(--texto);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   padding: 48px 48px;
 }
 
@@ -293,7 +299,7 @@ main {
   content: "✓";
   position: absolute;
   right: 10px;
-  bottom: 8px;  
+  bottom: 8px;
   font-size: 20px;
   font-weight: 700;
 }
@@ -303,7 +309,7 @@ main {
 }
 
 .dia.selecionado {
-  box-shadow: inset 0 0 0 3px #FFFFFF;
+  box-shadow: inset 0 0 0 3px #ffffff;
 }
 
 /* ===== Legenda ===== */
@@ -421,4 +427,30 @@ main {
 #dica {
   font-size: 13px;
   color: var(--texto-suave);
+}
+
+#topo-painel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#botao-fechar,
+.remover-objetivo {
+  background: transparent;
+  color: var(--texto-suave);
+  border-radius: 8px;
+  line-height: 1;
+}
+
+#botao-fechar:hover,
+.remover-objetivo:hover {
+  background: var(--realce);
+  color: var(--texto);
+}
+
+#botao-fechar {
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
 }

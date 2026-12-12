@@ -224,3 +224,16 @@ function desenharObjetivos() {
     listaObjetivos.appendChild(item);
   }
 }
+
+const botaoFechar = document.getElementById("botao-fechar");
+
+botaoFechar.addEventListener("click", () => {
+  diaSelecionado = null;
+
+  const selecionado = gradeDias.querySelector(".selecionado");
+  if (selecionado !== null) {
+    selecionado.classList.remove("selecionado");
+  }
+
+  atualizarPainel();
+});
