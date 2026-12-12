@@ -136,6 +136,8 @@ const diasMeta = document.getElementById("dias-meta");
 const inputObjetivo = document.getElementById("input-objetivo");
 const inputDias = document.getElementById("input-dias");
 const botaoComecar = document.getElementById("botao-comecar");
+const numeroMarcados = document.getElementById("dias-marcados");
+const barraPreenchida = document.getElementById("barra-preenchida");
 
 function atualizarTela() {
   const temDesafio = estado.desafio !== null;
@@ -153,6 +155,8 @@ function atualizarTela() {
   } else {
     diasMeta.textContent = 0;
   }
+
+  atualizarProgresso();
 }
 
 botaoComecar.addEventListener("click", () => {
@@ -316,6 +320,22 @@ function alternarDia(ano, mes, dia, quadradinho) {
   }
 
   salvarEstado();
+  atualizarProgresso();
   quadradinho.classList.toggle("feito", estado.diasMarcados[chave] === true);
   atualizarPainel();
+}
+
+function atualizarProgresso() {
+  const total = Object.keys(estado.diasMarcados).length;
+  numeroMarcados.textContent = total;
+
+  let porcentagem = 0;
+  if (estado.desafio !== null) {
+    porcentagem = (total / estado.desafio.dias) * 100;
+  }
+  if (porcentagem > 100) {
+    porcentagem = 100;
+  }
+
+  barraPreenchida.style.width = porcentagem + "%";
 }
