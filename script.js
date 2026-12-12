@@ -138,6 +138,7 @@ const inputDias = document.getElementById("input-dias");
 const botaoComecar = document.getElementById("botao-comecar");
 const numeroMarcados = document.getElementById("dias-marcados");
 const barraPreenchida = document.getElementById("barra-preenchida");
+const textoBarra = document.getElementById("texto-barra");
 
 function atualizarTela() {
   const temDesafio = estado.desafio !== null;
@@ -338,4 +339,5 @@ function atualizarProgresso() {
   }
 
   barraPreenchida.style.width = porcentagem + "%";
+  textoBarra.textContent = Math.floor(porcentagem) + "% concluído";
 }
