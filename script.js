@@ -103,3 +103,61 @@ botaoProximoMes.addEventListener("click", () => {
 });
 
 desenharMes(anoAtual, mesAtual);
+
+const formularioInicio = document.getElementById("formulario-inicio");
+const objetivoExibido = document.getElementById("objetivo-exibido");
+const calendario = document.getElementById("calendario");
+const diasMeta = document.getElementById("dias-meta");
+const inputObjetivo = document.getElementById("input-objetivo");
+const inputDias = document.getElementById("input-dias");
+const botaoComecar = document.getElementById("botao-comecar");
+
+function atualizarTela() {
+  const temDesafio = estado.desafio !== null;
+
+  formularioInicio.hidden = temDesafio;
+  objetivoExibido.hidden = !temDesafio;
+  //vai esconder ou mostrar aquela div do formulario de escolher o desafio e os dias
+  calendario.classList.toggle("bloqueado", !temDesafio);
+  //remove uma classe (primeiro parâmetro) de a condição (segundo parâmetro) for atendida
+
+  if (temDesafio) {
+    //se tiver o desafio ele coloca o valor de y de x/y
+    objetivoExibido.textContent = estado.desafio.objetivo;
+    diasMeta.textContent = estado.desafio.dias;
+  } else {
+    diasMeta.textContent = 0;
+  }
+}
+
+botaoComecar.addEventListener("click", () => {
+  const objetivo = inputObjetivo.value.trim();
+  const dias = Number(inputDias.value);
+
+  if (objetivo === "") {
+    alert("Escreva o seu objetivo.");
+    return;
+  }
+
+  if (!Number.isInteger(dias) || dias < 1) {
+    alert("Digite um número inteiro de dias, maior que zero.");
+    return;
+  }
+
+  const confirmou = confirm(
+    "Objetivo: " +
+      objetivo +
+      "\nDias: " +
+      dias +
+      "\n\nDepois de começar, isso não pode ser alterado. Tem certeza?",
+  );
+  if (!confirmou) {
+    return;
+  }
+
+  estado.desafio = { objetivo: objetivo, dias: dias };
+  salvarEstado();
+  atualizarTela();
+});
+
+atualizarTela();
