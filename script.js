@@ -18,6 +18,29 @@ const gradeDias = document.getElementById("grade-dias");
 
 const hoje = new Date();
 
+const CHAVE_STORAGE = "calendario-estudos";
+
+function estadoInicial() {
+  return {
+    desafio: null,
+    diasMarcados: {},
+  };
+}
+
+function carregarEstado() {
+  const texto = localStorage.getItem(CHAVE_STORAGE);
+  if (texto === null) {
+    return estadoInicial();
+  }
+  return JSON.parse(texto);
+}
+
+function salvarEstado() {
+  localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado));
+}
+
+const estado = carregarEstado();
+
 function desenharMes(ano, mes) {
   tituloMes.textContent = NOMES_MESES[mes] + " " + ano;
   gradeDias.innerHTML = "";
