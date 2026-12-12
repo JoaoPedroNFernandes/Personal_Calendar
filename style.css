@@ -454,3 +454,15 @@ main {
   height: 32px;
   font-size: 22px;
 }
+
+#lista-objetivos li span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.remover-objetivo {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+}

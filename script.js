@@ -25,7 +25,7 @@ function estadoInicial() {
   return {
     desafio: null,
     diasMarcados: {},
-    objetivos: [],
+    objetivosPorDia: {},
   };
 }
 
@@ -35,9 +35,10 @@ function carregarEstado() {
     return estadoInicial();
   }
   const salvo = JSON.parse(texto);
-  if (salvo.objetivos === undefined) {
-    salvo.objetivos = [];
+  if (salvo.objetivosPorDia === undefined) {
+    salvo.objetivosPorDia = {};
   }
+  delete salvo.objetivos;
   return salvo;
 }
 
@@ -218,14 +219,66 @@ function atualizarPainel() {
 
 function desenharObjetivos() {
   listaObjetivos.innerHTML = "";
-  for (const texto of estado.objetivos) {
+
+  let lista = estado.objetivosPorDia[diaSelecionado];
+  if (lista === undefined) {
+    lista = [];
+  }
+
+  for (let i = 0; i < lista.length; i++) {
     const item = document.createElement("li");
-    item.textContent = texto;
+
+    const texto = document.createElement("span");
+    texto.textContent = lista[i];
+
+    const botaoRemover = document.createElement("button");
+    botaoRemover.textContent = "×";
+    botaoRemover.title = "Remover objetivo";
+    botaoRemover.classList.add("remover-objetivo");
+    botaoRemover.addEventListener("click", () => {
+      removerObjetivo(i);
+    });
+
+    item.appendChild(texto);
+    item.appendChild(botaoRemover);
     listaObjetivos.appendChild(item);
   }
 }
 
+function removerObjetivo(indice) {
+  estado.objetivosPorDia[diaSelecionado].splice(indice, 1);
+  salvarEstado();
+  desenharObjetivos();
+}
+
+function adicionarObjetivo() {
+  const texto = inputNovoObjetivo.value.trim();
+  if (texto === "") {
+    return;
+  }
+
+  if (estado.objetivosPorDia[diaSelecionado] === undefined) {
+    estado.objetivosPorDia[diaSelecionado] = [];
+  }
+  estado.objetivosPorDia[diaSelecionado].push(texto);
+
+  salvarEstado();
+  inputNovoObjetivo.value = "";
+  desenharObjetivos();
+}
+
 const botaoFechar = document.getElementById("botao-fechar");
+
+const inputNovoObjetivo = document.getElementById("input-novo-objetivo");
+const botaoAdicionar = document.getElementById("botao-adicionar");
+
+botaoAdicionar.addEventListener("click", adicionarObjetivo);
+
+inputNovoObjetivo.addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter") {
+    adicionarObjetivo();
+  }
+});
 
 botaoFechar.addEventListener("click", () => {
   diaSelecionado = null;
