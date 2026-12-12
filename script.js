@@ -51,4 +51,32 @@ function desenharMes(ano, mes) {
   }
 }
 
-desenharMes(hoje.getFullYear(), hoje.getMonth());
+const botaoMesPassado = document.getElementById("mes-anterior");
+const botaoProximoMes = document.getElementById("proximo-mes");
+
+let anoAtual = hoje.getFullYear();
+let mesAtual = hoje.getMonth();
+
+botaoMesPassado.addEventListener("click", () => {
+  mesAtual--;
+
+  if (mesAtual < 0) {
+    mesAtual = 11;
+    anoAtual--;
+  }
+
+  desenharMes(anoAtual, mesAtual);
+});
+
+botaoProximoMes.addEventListener("click", () => {
+  mesAtual++;
+
+  if (mesAtual > 11) {
+    mesAtual = 0;
+    anoAtual++;
+  }
+
+  desenharMes(anoAtual, mesAtual);
+});
+
+desenharMes(anoAtual, mesAtual);
