@@ -69,6 +69,8 @@ function desenharMes(ano, mes) {
     quadradinho.classList.add("dia");
     quadradinho.textContent = dia;
 
+    const chave = chaveDoDia(ano, mes, dia);
+
     const ehHoje =
       dia === hoje.getDate() &&
       mes === hoje.getMonth() &&
@@ -77,12 +79,20 @@ function desenharMes(ano, mes) {
       quadradinho.classList.add("hoje");
     }
 
-    if (chaveDoDia(ano, mes, dia) === diaSelecionado) {
+    if (estado.diasMarcados[chave] === true) {
+      quadradinho.classList.add("feito");
+    }
+
+    if (chave === diaSelecionado) {
       quadradinho.classList.add("selecionado");
     }
 
     quadradinho.addEventListener("click", () => {
       selecionarDia(ano, mes, dia, quadradinho);
+    });
+
+    quadradinho.addEventListener("dblclick", () => {
+      alternarDia(ano, mes, dia, quadradinho);
     });
 
     gradeDias.appendChild(quadradinho);
@@ -290,3 +300,22 @@ botaoFechar.addEventListener("click", () => {
 
   atualizarPainel();
 });
+
+function alternarDia(ano, mes, dia, quadradinho) {
+  if (new Date(ano, mes, dia) > hoje) {
+    alert("Esse dia ainda não chegou.");
+    return;
+  }
+
+  const chave = chaveDoDia(ano, mes, dia);
+
+  if (estado.diasMarcados[chave] === true) {
+    delete estado.diasMarcados[chave];
+  } else {
+    estado.diasMarcados[chave] = true;
+  }
+
+  salvarEstado();
+  quadradinho.classList.toggle("feito", estado.diasMarcados[chave] === true);
+  atualizarPainel();
+}
