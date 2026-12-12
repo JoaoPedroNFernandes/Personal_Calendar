@@ -17,6 +17,7 @@ const tituloMes = document.getElementById("titulo-mes");
 const gradeDias = document.getElementById("grade-dias");
 
 const hoje = new Date();
+let diaSelecionado = null;
 
 const CHAVE_STORAGE = "calendario-estudos";
 
@@ -24,6 +25,7 @@ function estadoInicial() {
   return {
     desafio: null,
     diasMarcados: {},
+    objetivos: [],
   };
 }
 
@@ -32,7 +34,11 @@ function carregarEstado() {
   if (texto === null) {
     return estadoInicial();
   }
-  return JSON.parse(texto);
+  const salvo = JSON.parse(texto);
+  if (salvo.objetivos === undefined) {
+    salvo.objetivos = [];
+  }
+  return salvo;
 }
 
 function salvarEstado() {
@@ -69,6 +75,14 @@ function desenharMes(ano, mes) {
     if (ehHoje) {
       quadradinho.classList.add("hoje");
     }
+
+    if (chaveDoDia(ano, mes, dia) === diaSelecionado) {
+      quadradinho.classList.add("selecionado");
+    }
+
+    quadradinho.addEventListener("click", () => {
+      selecionarDia(ano, mes, dia, quadradinho);
+    });
 
     gradeDias.appendChild(quadradinho);
   }
@@ -160,4 +174,53 @@ botaoComecar.addEventListener("click", () => {
   atualizarTela();
 });
 
+function chaveDoDia(ano, mes, dia) {
+  const mesComZero = String(mes + 1).padStart(2, "0");
+  const diaComZero = String(dia).padStart(2, "0");
+  return ano + "-" + mesComZero + "-" + diaComZero;
+}
+
 atualizarTela();
+
+const painelDia = document.getElementById("painel-dia");
+const dataSelecionada = document.getElementById("data-selecionada");
+const statusDia = document.getElementById("status-dia");
+const listaObjetivos = document.getElementById("lista-objetivos");
+
+function selecionarDia(ano, mes, dia, quadradinho) {
+  diaSelecionado = chaveDoDia(ano, mes, dia);
+
+  const anterior = gradeDias.querySelector(".selecionado");
+  if (anterior !== null) {
+    anterior.classList.remove("selecionado");
+  }
+  quadradinho.classList.add("selecionado");
+
+  atualizarPainel();
+}
+
+function atualizarPainel() {
+  if (diaSelecionado === null) {
+    painelDia.hidden = true;
+    return;
+  }
+
+  const partes = diaSelecionado.split("-");
+  dataSelecionada.textContent = partes[2] + "/" + partes[1] + "/" + partes[0];
+
+  const cumprido = estado.diasMarcados[diaSelecionado] === true;
+  statusDia.textContent = cumprido ? "Dia cumprido" : "Não cumprido";
+  statusDia.classList.toggle("pendente", !cumprido);
+
+  desenharObjetivos();
+  painelDia.hidden = false;
+}
+
+function desenharObjetivos() {
+  listaObjetivos.innerHTML = "";
+  for (const texto of estado.objetivos) {
+    const item = document.createElement("li");
+    item.textContent = texto;
+    listaObjetivos.appendChild(item);
+  }
+}
