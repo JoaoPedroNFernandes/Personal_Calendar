@@ -39,6 +39,15 @@ function carregarEstado() {
     salvo.objetivosPorDia = {};
   }
   delete salvo.objetivos;
+
+  for (const lista of Object.values(salvo.objetivosPorDia)) {
+    for (let i = 0; i < lista.length; i++) {
+      if (typeof lista[i] === "string") {
+        lista[i] = { texto: lista[i], concluido: false };
+      }
+    }
+  }
+
   return salvo;
 }
 
@@ -241,10 +250,23 @@ function desenharObjetivos() {
   }
 
   for (let i = 0; i < lista.length; i++) {
+    const objetivo = lista[i];
+
     const item = document.createElement("li");
+    item.classList.toggle("concluido", objetivo.concluido);
 
     const texto = document.createElement("span");
-    texto.textContent = lista[i];
+    texto.textContent = objetivo.texto;
+
+    const botaoConcluir = document.createElement("button");
+    botaoConcluir.textContent = "✓";
+    botaoConcluir.title = objetivo.concluido
+      ? "Desmarcar como concluído"
+      : "Marcar como concluído";
+    botaoConcluir.classList.add("concluir-objetivo");
+    botaoConcluir.addEventListener("click", () => {
+      alternarObjetivo(i);
+    });
 
     const botaoRemover = document.createElement("button");
     botaoRemover.textContent = "×";
@@ -255,6 +277,7 @@ function desenharObjetivos() {
     });
 
     item.appendChild(texto);
+    item.appendChild(botaoConcluir);
     item.appendChild(botaoRemover);
     listaObjetivos.appendChild(item);
   }
@@ -275,7 +298,10 @@ function adicionarObjetivo() {
   if (estado.objetivosPorDia[diaSelecionado] === undefined) {
     estado.objetivosPorDia[diaSelecionado] = [];
   }
-  estado.objetivosPorDia[diaSelecionado].push(texto);
+  estado.objetivosPorDia[diaSelecionado].push({
+    texto: texto,
+    concluido: false,
+  });
 
   salvarEstado();
   inputNovoObjetivo.value = "";
@@ -340,4 +366,11 @@ function atualizarProgresso() {
 
   barraPreenchida.style.width = porcentagem + "%";
   textoBarra.textContent = Math.floor(porcentagem) + "% concluído";
+}
+
+function alternarObjetivo(indice) {
+  const objetivo = estado.objetivosPorDia[diaSelecionado][indice];
+  objetivo.concluido = !objetivo.concluido;
+  salvarEstado();
+  desenharObjetivos();
 }
